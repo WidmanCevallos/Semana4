@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TareaS4</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TareaS4.styles.css" asp-append-version="true" />
+
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        header .navbar {
+            background: linear-gradient(90deg, #007bff, #0056b3);
+        }
+        header .navbar .navbar-brand,
+        header .navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+        header .navbar .nav-link:hover {
+            color: #ffd700 !important;
+        }
+        footer {
+            background: #212529;
+            color: #ccc;
+            padding: 1rem 0;
+        }
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .btn-primary-custom {
+            background-color: #007bff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            transition: 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg shadow">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house-fill"></i> TareaS4
+                </a>
+                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacidad</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="AnimalModels" asp-action="Index">Animales</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="ContinenteModels" asp-action="Index">Continentes</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="EspecieModels" asp-action="Index">Especies</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="FamiliaModels" asp-action="Index">Familias</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="PaisModels" asp-action="Index">Países</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="ZoologicoModels" asp-action="Index">Zoológicos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container py-4">
+        <div class="card p-4">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="text-center mt-4">
+        <div class="container">
+            &copy; 2025 - <strong>TareaS4</strong> | <a asp-controller="Home" asp-action="Privacy">Política de Privacidad</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

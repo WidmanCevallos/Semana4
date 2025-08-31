@@ -1,0 +1,35 @@
+﻿@model TareaS4.Models.Entidades.FamiliaModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="form-card">
+    <h1>Crear Familia</h1>
+    <h4>Formulario de registro</h4>
+    <hr />
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <!-- Nombre de la Familia -->
+        <div class="mb-3">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" placeholder="Ingrese el nombre de la familia" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+
+        <!-- Botón de acción -->
+        <button type="submit" class="btn btn-create">Crear</button>
+    </form>
+
+    <!-- Enlace para volver -->
+    <a asp-action="Index" class="back-link">← Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
